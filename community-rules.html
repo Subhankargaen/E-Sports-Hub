@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EsportsHub | Forum Rules & Community Guidelines</title>
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts: Orbitron & Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      background: #0f0f0f;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      /* Animated background gradient */
+      background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 25%, #2d2d2d 50%, #1a1a1a 75%, #0f0f0f 100%);
+      background-size: 200% 200%;
+      animation: bgmove 12s ease-in-out infinite alternate;
+    }
+    @keyframes bgmove {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+    
+    /* Navbar Styling */
+    .navbar {
+      background: linear-gradient(135deg, #000000 0%, #1a1a1a 25%, #2d2d2d 50%, #1a1a1a 75%, #000000 100%);
+      box-shadow: 0 4px 20px rgba(255, 145, 0, 0.3), 0 0 40px rgba(255, 145, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+    .navbar.scrolled {
+      background: linear-gradient(135deg, rgba(0,0,0,0.95) 0%, rgba(26,26,26,0.95) 25%, rgba(45,45,45,0.95) 50%, rgba(26,26,26,0.95) 75%, rgba(0,0,0,0.95) 100%);
+      box-shadow: 0 4px 20px rgba(255, 145, 0, 0.4), 0 0 40px rgba(255, 145, 0, 0.2);
+    }
+    .navbar-brand {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      transition: transform 0.3s ease;
+    }
+    .navbar-brand:hover {
+      transform: scale(1.05);
+    }
+    .navbar-nav .nav-link {
+      position: relative;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      padding: 0.5rem 1rem;
+      margin: 0 0.2rem;
+      border-radius: 0.5rem;
+    }
+    .navbar-nav .nav-link:hover {
+      color: #ff9100 !important;
+      background: rgba(255, 145, 0, 0.1);
+      box-shadow: 0 0 12px rgba(255, 145, 0, 0.3);
+    }
+    
+    /* Breadcrumbs */
+    .breadcrumb {
+      background: rgba(26, 26, 26, 0.8);
+      border-radius: 0.5rem;
+      padding: 0.75rem 1rem;
+      border: 1px solid rgba(255, 145, 0, 0.3);
+    }
+    .breadcrumb-item a {
+      color: #ff9100;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .breadcrumb-item a:hover {
+      color: #ff2d55;
+    }
+    .breadcrumb-item.active {
+      color: #ccc;
+    }
+    
+    /* Page Header */
+    .page-header {
+      background: linear-gradient(135deg, rgba(255, 145, 0, 0.1) 0%, rgba(255, 45, 85, 0.1) 100%);
+      border-radius: 1.5rem;
+      padding: 4rem 2rem;
+      margin-bottom: 3rem;
+      border: 2px solid rgba(255, 145, 0, 0.3);
+      box-shadow: 0 0 32px rgba(255, 145, 0, 0.2);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .page-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 145, 0, 0.1), transparent);
+      animation: shimmer 4s infinite;
+    }
+    @keyframes shimmer {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+    .page-title {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 3rem;
+      background: linear-gradient(90deg, #ff9100 0%, #ff2d55 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 30px rgba(255, 145, 0, 0.5);
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 2;
+    }
+    .page-subtitle {
+      font-size: 1.3rem;
+      color: #ccc;
+      font-weight: 500;
+      position: relative;
+      z-index: 2;
+    }
+    
+    /* Rules Accordion */
+    .accordion {
+      --bs-accordion-bg: transparent;
+      --bs-accordion-border-color: rgba(255, 145, 0, 0.3);
+      --bs-accordion-btn-bg: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+      --bs-accordion-btn-color: #fff;
+      --bs-accordion-btn-active-bg: linear-gradient(135deg, rgba(255, 145, 0, 0.1) 0%, rgba(255, 45, 85, 0.1) 100%);
+      --bs-accordion-btn-active-color: #ff9100;
+      --bs-accordion-body-bg: rgba(26, 26, 26, 0.8);
+      --bs-accordion-body-color: #ccc;
+    }
+    .accordion-body {
+      padding: 1.5rem;
+      line-height: 1.6;
+      color: #ccc !important;
+      background: rgba(26, 26, 26, 0.8) !important;
+    }
+    .accordion-item {
+      border: 2px solid rgba(255, 145, 0, 0.2);
+      border-radius: 1rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+      transition: all 0.3s ease;
+    }
+    .accordion-item:hover {
+      border-color: rgba(255, 145, 0, 0.5);
+      box-shadow: 0 0 20px rgba(255, 145, 0, 0.2);
+    }
+    .accordion-button {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 1.5rem;
+      border-radius: 1rem;
+      transition: all 0.3s ease;
+    }
+    .accordion-button:not(.collapsed) {
+      background: linear-gradient(135deg, rgba(255, 145, 0, 0.1) 0%, rgba(255, 45, 85, 0.1) 100%);
+      color: #ff9100;
+      box-shadow: 0 0 20px rgba(255, 145, 0, 0.3);
+    }
+    .accordion-button:focus {
+      box-shadow: 0 0 20px rgba(255, 145, 0, 0.3);
+    }
+    .rule-icon {
+      font-size: 1.5rem;
+      margin-right: 0.8rem;
+      display: inline-block;
+    }
+    
+    /* Agreement Section */
+    .agreement-section {
+      background: linear-gradient(135deg, rgba(255, 145, 0, 0.05) 0%, rgba(255, 45, 85, 0.05) 100%);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      margin-top: 3rem;
+      border: 2px solid rgba(255, 145, 0, 0.3);
+      box-shadow: 0 0 32px rgba(255, 145, 0, 0.1);
+    }
+    .form-check {
+      margin-bottom: 1.5rem;
+    }
+    .form-check-input {
+      width: 1.5rem;
+      height: 1.5rem;
+      margin-right: 1rem;
+      background-color: #2d2d2d;
+      border: 2px solid #ff9100;
+      border-radius: 0.3rem;
+    }
+    .form-check-input:checked {
+      background-color: #ff9100;
+      border-color: #ff9100;
+    }
+    .form-check-label {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #fff;
+    }
+    .enter-community-btn {
+      background: linear-gradient(90deg, #ff9100 0%, #ff2d55 100%);
+      border: none;
+      color: #fff;
+      font-weight: 700;
+      padding: 1rem 2rem;
+      border-radius: 0.7rem;
+      font-family: 'Orbitron', sans-serif;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .enter-community-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(255, 145, 0, 0.4);
+      color: #fff;
+    }
+    .enter-community-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+    .enter-community-btn:hover::before {
+      left: 100%;
+    }
+    .disclaimer {
+      color: #ff6b6b;
+      font-size: 0.9rem;
+      font-style: italic;
+      margin-top: 1rem;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .page-title {
+        font-size: 2rem;
+      }
+      .page-header {
+        padding: 2rem 1rem;
+      }
+      .sidebar-nav {
+        position: static;
+        margin-bottom: 2rem;
+      }
+    }
+    
+    /* Animation for rules */
+    .accordion-item {
+      animation: fadeInUp 0.6s ease forwards;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    .accordion-item:nth-child(1) { animation-delay: 0.1s; }
+    .accordion-item:nth-child(2) { animation-delay: 0.2s; }
+    .accordion-item:nth-child(3) { animation-delay: 0.3s; }
+    .accordion-item:nth-child(4) { animation-delay: 0.4s; }
+    .accordion-item:nth-child(5) { animation-delay: 0.5s; }
+    .accordion-item:nth-child(6) { animation-delay: 0.6s; }
+    .accordion-item:nth-child(7) { animation-delay: 0.7s; }
+    .accordion-item:nth-child(8) { animation-delay: 0.8s; }
+    .accordion-item:nth-child(9) { animation-delay: 0.9s; }
+    .accordion-item:nth-child(10) { animation-delay: 1.0s; }
+    
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- Main Content -->
+  <div class="container py-4">
+    
+
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <h1 class="page-title">Community Rules & Regulations</h1>
+      <p class="page-subtitle">Stay respectful. Keep it competitive. Play fair.</p>
+    </div>
+
+    <div class="row">
+      <!-- Main Rules Content -->
+      <div class="col-12">
+        <div class="accordion" id="rulesAccordion">
+          
+          <!-- Rule 1 -->
+          <div class="accordion-item" id="rule1">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1">
+                <span class="rule-icon">🛑</span> 1. Be Respectful
+              </button>
+            </h2>
+            <div id="collapse1" class="accordion-collapse collapse show" data-bs-parent="#rulesAccordion">
+              <div class="accordion-body">
+                Treat all community members with respect and dignity. No harassment, bullying, or hate speech will be tolerated. Remember that behind every username is a real person with feelings.
+              </div>
+            </div>
+          </div>
+
+          <!-- Rule 2 -->
+          <div class="accordion-item" id="rule2">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2" aria-expanded="false" aria-controls="collapse2">
+                <span class="rule-icon">📣</span> 2. No Spam or Advertising
+              </button>
+            </h2>
+            <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#rulesAccordion">
+              <div class="accordion-body">
+                Avoid posting repetitive content, excessive messages, or unauthorized advertisements. Keep discussions meaningful and relevant to the Free Fire community.
+              </div>
+            </div>
+          </div>
+
+          <!-- Rule 3 -->
+          <div class="accordion-item" id="rule3">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="false" aria-controls="collapse3">
+                <span class="rule-icon">🔗</span> 3. Stay On Topic
+              </button>
+            </h2>
+            <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#rulesAccordion">
+              <div class="accordion-body">
+                Keep discussions focused on Free Fire, gaming, tournaments, and community-related topics. Off-topic discussions should be moved to the appropriate section.
+              </div>
+            </div>
+          </div>
+
+          <!-- Rule 4 -->
+          <div class="accordion-item" id="rule4">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4" aria-expanded="false" aria-controls="collapse4">
+                <span class="rule-icon">👥</span> 4. Team Building Guidelines
+              </button>
+            </h2>
+            <div id="collapse4" class="accordion-collapse collapse" data-bs-parent="#rulesAccordion">
+              <div class="accordion-body">
+                When looking for teammates, be clear about your requirements and gaming schedule. Respect others' preferences and don't pressure players to join your team.
+              </div>
+            </div>
+          </div>
+
+          <!-- Rule 5 -->
+          <div class="accordion-item" id="rule5">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse5" aria-expanded="false" aria-controls="collapse5">
+                <span class="rule-icon">🎮</span> 5. Game Discussion Etiquette
+              </button>
+            </h2>
+            <div id="collapse5" class="accordion-collapse collapse" data-bs-parent="#rulesAccordion">
+              <div class="accordion-body">
+                Share strategies and tips constructively. Avoid bragging about kills or achievements in a way that belittles other players. Focus on helping the community improve.
+              </div>
+            </div>
+          </div>
+
+          <!-- Rule 6 -->
+          <div class="accordion-item" id="rule6">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse6" aria-expanded="false" aria-controls="collapse6">
+                <span class="rule-icon">🚫</span> 6. No Cheating or Hacking
+              </button>
+            </h2>
+            <div id="collapse6" class="accordion-collapse collapse" data-bs-parent="#rulesAccordion">
+              <div class="accordion-body">
+                Discussion of cheats, hacks, or exploits is strictly prohibited. This includes sharing links to cheat software or encouraging others to use unfair advantages.
+              </div>
+            </div>
+          </div>
+
+          <!-- Rule 7 -->
+          <div class="accordion-item" id="rule7">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse7" aria-expanded="false" aria-controls="collapse7">
+                <span class="rule-icon">📱</span> 7. Appropriate Language
+              </button>
+            </h2>
+            <div id="collapse7" class="accordion-collapse collapse" data-bs-parent="#rulesAccordion">
+              <div class="accordion-body">
+                Use appropriate language suitable for all ages. Avoid excessive profanity, offensive slurs, or inappropriate content. Keep the community family-friendly.
+              </div>
+            </div>
+          </div>
+
+          <!-- Rule 8 -->
+          <div class="accordion-item" id="rule8">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse8" aria-expanded="false" aria-controls="collapse8">
+                <span class="rule-icon">🛡️</span> 8. Privacy and Safety
+              </button>
+            </h2>
+            <div id="collapse8" class="accordion-collapse collapse" data-bs-parent="#rulesAccordion">
+              <div class="accordion-body">
+                Never share personal information, phone numbers, or addresses. Report suspicious behavior to moderators. Protect your own and others' privacy.
+              </div>
+            </div>
+          </div>
+
+          <!-- Rule 9 -->
+          <div class="accordion-item" id="rule9">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse9" aria-expanded="false" aria-controls="collapse9">
+                <span class="rule-icon">⚖️</span> 9. Fair Play and Sportsmanship
+              </button>
+            </h2>
+            <div id="collapse9" class="accordion-collapse collapse" data-bs-parent="#rulesAccordion">
+              <div class="accordion-body">
+                Maintain good sportsmanship in all discussions. Congratulate winners, encourage new players, and contribute positively to the gaming community.
+              </div>
+            </div>
+          </div>
+
+          <!-- Rule 10 -->
+          <div class="accordion-item" id="rule10">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse10" aria-expanded="false" aria-controls="collapse10">
+                <span class="rule-icon">🎯</span> 10. Tournament and Event Rules
+              </button>
+            </h2>
+            <div id="collapse10" class="accordion-collapse collapse" data-bs-parent="#rulesAccordion">
+              <div class="accordion-body">
+                Follow specific rules for tournaments and events. Respect tournament organizers, accept decisions gracefully, and maintain the competitive spirit.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Agreement Section -->
+    <div class="agreement-section">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="agreeRules">
+            <label class="form-check-label" for="agreeRules">
+              I agree to follow the community rules and regulations
+            </label>
+          </div>
+          <p class="disclaimer">
+            <i class="bi bi-exclamation-triangle"></i> 
+            Breaking these rules may result in a ban or suspension from the community.
+          </p>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <button class="btn enter-community-btn" id="enterCommunityBtn" disabled>
+            <i class="bi bi-arrow-right"></i> Enter Community
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer py-4 mt-5" style="background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%); border-top: 2px solid rgba(255, 145, 0, 0.3);">
+    <div class="container">
+      <div class="text-center">
+        <p class="mb-0 text-white-50">
+          @2025 EsportsHub – Powered by Gamers, Built for Glory.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Navbar scroll effects
+    window.addEventListener('scroll', function() {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Agreement checkbox functionality
+    const agreeCheckbox = document.getElementById('agreeRules');
+    const enterBtn = document.getElementById('enterCommunityBtn');
+
+    agreeCheckbox.addEventListener('change', function() {
+      if (this.checked) {
+        enterBtn.disabled = false;
+        enterBtn.style.opacity = '1';
+      } else {
+        enterBtn.disabled = true;
+        enterBtn.style.opacity = '0.5';
+      }
+    });
+
+    // Enter Community button functionality
+    enterBtn.addEventListener('click', function() {
+      if (agreeCheckbox.checked) {
+        // Store agreement in localStorage
+        localStorage.setItem('rulesAgreed', 'true');
+        
+        // Save current form data from join community page if it exists
+        const joinFormData = localStorage.getItem('joinCommunityFormData');
+        if (joinFormData) {
+          // Keep the existing form data for when user returns
+          // No need to modify it, just ensure it's preserved
+        }
+        
+        // Redirect to join community page
+        window.location.href = 'join-community.html';
+      }
+    });
+
+    // Check if user has already agreed to rules
+    // Removed automatic checkbox checking - user must manually check each time
+  </script>
+</body>
+</html> 

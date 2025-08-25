@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join the Community - EsportsHub</title>
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts: Orbitron & Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      background: #121212;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      /* Animated background gradient */
+      background: linear-gradient(135deg, #121212 0%, #1a1a1a 25%, #2d2d2d 50%, #1a1a1a 75%, #121212 100%);
+      background-size: 200% 200%;
+      animation: bgmove 10s ease-in-out infinite alternate;
+    }
+    @keyframes bgmove {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+    
+    /* Navbar Styling */
+    .navbar {
+      background: linear-gradient(135deg, #000000 0%, #1a1a1a 25%, #2d2d2d 50%, #1a1a1a 75%, #000000 100%);
+      box-shadow: 0 4px 20px rgba(255, 145, 0, 0.3), 0 0 40px rgba(255, 145, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+    .navbar.scrolled {
+      background: linear-gradient(135deg, rgba(0,0,0,0.95) 0%, rgba(26,26,26,0.95) 25%, rgba(45,45,45,0.95) 50%, rgba(26,26,26,0.95) 75%, rgba(0,0,0,0.95) 100%);
+      box-shadow: 0 4px 20px rgba(255, 145, 0, 0.4), 0 0 40px rgba(255, 145, 0, 0.2);
+    }
+    .navbar-brand {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      transition: transform 0.3s ease;
+    }
+    .navbar-brand:hover {
+      transform: scale(1.05);
+    }
+    .navbar-nav .nav-link {
+      position: relative;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      padding: 0.5rem 1rem;
+      margin: 0 0.2rem;
+      border-radius: 0.5rem;
+    }
+    .navbar-nav .nav-link:hover {
+      color: #ff9100 !important;
+      background: rgba(255, 145, 0, 0.1);
+      box-shadow: 0 0 12px rgba(255, 145, 0, 0.3);
+    }
+    
+    /* Form Card */
+    .form-card {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+      border: 2px solid rgba(255, 145, 0, 0.3);
+      border-radius: 1.5rem;
+      box-shadow: 0 0 32px rgba(255, 145, 0, 0.2);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .form-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 145, 0, 0.05), transparent);
+      animation: shimmer 3s infinite;
+    }
+    @keyframes shimmer {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+    
+    /* Form Controls */
+    .form-control, .form-select {
+      background: rgba(26, 26, 26, 0.8);
+      border: 2px solid rgba(255, 145, 0, 0.3);
+      border-radius: 0.7rem;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s ease;
+    }
+    .form-control:focus, .form-select:focus {
+      background: rgba(26, 26, 26, 0.9);
+      border-color: #ff9100;
+      box-shadow: 0 0 16px rgba(255, 145, 0, 0.3);
+      color: #fff;
+    }
+    .form-control::placeholder {
+      color: #888;
+    }
+    
+    /* Form Labels */
+    .form-label {
+      font-weight: 600;
+      color: #ff9100;
+      margin-bottom: 0.5rem;
+      font-family: 'Orbitron', sans-serif;
+    }
+    
+    /* Avatar Preview */
+    .avatar-preview {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 3px solid #ff9100;
+      object-fit: cover;
+      margin: 1rem auto;
+      display: block;
+      box-shadow: 0 0 16px rgba(255, 145, 0, 0.3);
+    }
+    .avatar-upload {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    
+    /* Glowing Button */
+    .btn-glow {
+      background: linear-gradient(90deg, #ff9100 0%, #ff2d55 100%);
+      border: none;
+      color: #fff;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      padding: 1rem 2rem;
+      border-radius: 0.7rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .btn-glow:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(255, 145, 0, 0.4);
+      color: #fff;
+    }
+    .btn-glow::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+    .btn-glow:hover::before {
+      left: 100%;
+    }
+    
+    /* Form Check */
+    .form-check-input {
+      width: 1.2rem;
+      height: 1.2rem;
+      background-color: #2d2d2d;
+      border: 2px solid #ff9100;
+      border-radius: 0.3rem;
+    }
+    .form-check-input:checked {
+      background-color: #ff9100;
+      border-color: #ff9100;
+    }
+    .form-check-label {
+      color: #ccc;
+      font-weight: 500;
+    }
+    
+    /* Error Messages */
+    .error-message {
+      color: #ff6b6b;
+      font-size: 0.9rem;
+      margin-top: 0.3rem;
+      display: none;
+    }
+    
+    /* Success Message */
+    .success-message {
+      color: #4caf50;
+      font-size: 0.9rem;
+      margin-top: 0.3rem;
+      display: none;
+    }
+    
+    /* Loading Animation */
+    .loading {
+      display: none;
+      text-align: center;
+      margin: 1rem 0;
+    }
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(255, 145, 0, 0.3);
+      border-top: 4px solid #ff9100;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .form-card {
+        padding: 1.5rem;
+        margin: 1rem;
+      }
+      .btn-glow {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+      }
+    }
+    
+    /* Page Header */
+    .page-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .page-title {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 2.5rem;
+      background: linear-gradient(90deg, #ff9100 0%, #ff2d55 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+    .page-subtitle {
+      color: #ccc;
+      font-size: 1.1rem;
+    }
+    
+    /* Login Link */
+    .login-link {
+      text-align: center;
+      margin-top: 2rem;
+    }
+    .login-link a {
+      color: #ff9100;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+    .login-link a:hover {
+      color: #ff2d55;
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- Main Content -->
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 col-md-10">
+        
+        <!-- Page Header -->
+        <div class="page-header">
+          <h1 class="page-title">Join the Community</h1>
+          <p class="page-subtitle">Create your player profile and become part of the EsportsHub family</p>
+        </div>
+
+        <!-- Registration Form -->
+        <div class="form-card">
+          <form id="joinCommunityForm" novalidate>
+            
+            <!-- Username Field -->
+            <div class="mb-3">
+              <label for="username" class="form-label">
+                <i class="bi bi-person-fill"></i> 👤 Username
+              </label>
+              <input type="text" class="form-control" id="username" name="username" placeholder="Enter your gaming username" required>
+              <div class="error-message" id="username-error">Username is required</div>
+            </div>
+
+            <!-- Email Field -->
+            <div class="mb-3">
+              <label for="email" class="form-label">
+                <i class="bi bi-envelope-fill"></i> 📧 Email Address
+              </label>
+              <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email address" required>
+              <div class="error-message" id="email-error">Please enter a valid email address</div>
+            </div>
+
+            <!-- Password Field -->
+            <div class="mb-3">
+              <label for="password" class="form-label">
+                <i class="bi bi-lock-fill"></i> 🔒 Password
+              </label>
+              <input type="password" class="form-control" id="password" name="password" placeholder="Create a strong password" required>
+              <div class="error-message" id="password-error">Password must be at least 6 characters</div>
+            </div>
+
+            <!-- Avatar Upload -->
+            <div class="mb-3">
+              <label for="avatar" class="form-label">
+                <i class="bi bi-camera-fill"></i> 📸 Profile Picture (Optional)
+              </label>
+              <div class="avatar-upload">
+                <img id="avatarPreview" src="assets/logo.png" alt="Avatar Preview" class="avatar-preview">
+                <input type="file" class="form-control" id="avatar" name="avatar" accept="image/*">
+                <small class="text-muted">Upload a profile picture (JPG, PNG, GIF)</small>
+              </div>
+            </div>
+
+            <!-- Bio Field -->
+            <div class="mb-3">
+              <label for="bio" class="form-label">
+                <i class="bi bi-chat-text-fill"></i> ✍️ Short Bio
+              </label>
+              <textarea class="form-control" id="bio" name="bio" rows="3" placeholder="Tell us about yourself and your gaming experience..." required></textarea>
+              <div class="error-message" id="bio-error">Bio is required</div>
+            </div>
+
+            <!-- Social Media Link -->
+            <div class="mb-3">
+              <label for="socialLink" class="form-label">
+                <i class="bi bi-link-45deg"></i> 🔗 Social Media Link (Optional)
+              </label>
+              <input type="url" class="form-control" id="socialLink" name="socialLink" placeholder="Instagram or Discord profile link">
+              <small class="text-muted">Paste your Instagram or Discord profile link</small>
+            </div>
+
+            <!-- Agreement Checkbox -->
+            <div class="mb-4">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="agreeRules" required>
+                <label class="form-check-label" for="agreeRules">
+                  I agree to the <a href="community-rules.html" target="_blank" style="color: #ff9100;">Community Rules</a>
+                </label>
+              </div>
+              <div class="error-message" id="agreeRules-error">You must agree to the community rules</div>
+            </div>
+
+            <!-- Loading Animation -->
+            <div class="loading" id="loading">
+              <div class="spinner"></div>
+              <p class="mt-2">Creating your profile...</p>
+            </div>
+
+            <!-- Success Message -->
+            <div class="success-message" id="success-message">
+              <i class="bi bi-check-circle-fill"></i> Profile created successfully! Redirecting...
+            </div>
+
+            <!-- Submit Button -->
+            <div class="text-center">
+              <button type="submit" class="btn btn-glow" id="joinBtn">
+                <i class="bi bi-rocket-takeoff"></i> Join Now
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- Login Link -->
+        <div class="login-link">
+          <p>Already have an account? <a href="login-community.html">Login to Community</a></p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Load existing form data from localStorage
+    function loadExistingFormData() {
+      const existingData = localStorage.getItem('joinCommunityFormData');
+      if (existingData) {
+        try {
+          const data = JSON.parse(existingData);
+          
+          // Populate form fields
+          if (data.username) document.getElementById('username').value = data.username;
+          if (data.bio) document.getElementById('bio').value = data.bio;
+          if (data.socialLink) document.getElementById('socialLink').value = data.socialLink;
+          if (data.avatar) document.getElementById('avatarPreview').src = data.avatar;
+          
+          // Clear the stored data after loading
+          localStorage.removeItem('joinCommunityFormData');
+        } catch (e) {
+          console.error('Error loading form data:', e);
+        }
+      }
+    }
+
+    // Load logged-in user's email and make it non-editable
+    function loadUserEmail() {
+      const currentUser = localStorage.getItem('currentUser');
+      if (currentUser) {
+        try {
+          const userData = JSON.parse(currentUser);
+          if (userData.email) {
+            const emailField = document.getElementById('email');
+            emailField.value = userData.email;
+            emailField.disabled = true;
+            emailField.style.backgroundColor = '#2d2d2d';
+            emailField.style.color = '#ccc';
+            emailField.style.cursor = 'not-allowed';
+            
+            // Add a small note about the email being from login
+            const emailLabel = document.querySelector('label[for="email"]');
+            if (emailLabel) {
+              emailLabel.innerHTML += ' <small class="text-muted">(from login)</small>';
+            }
+          }
+        } catch (e) {
+          console.error('Error loading user email:', e);
+        }
+      }
+    }
+
+    // Save form data to localStorage when user navigates away
+    function saveFormData() {
+      const formData = {
+        username: document.getElementById('username').value,
+        bio: document.getElementById('bio').value,
+        socialLink: document.getElementById('socialLink').value,
+        avatar: document.getElementById('avatarPreview').src
+      };
+      localStorage.setItem('joinCommunityFormData', JSON.stringify(formData));
+    }
+
+    // Load form data when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      loadExistingFormData();
+      loadUserEmail(); // Load and disable email field if user is logged in
+      
+      // Save form data when user leaves the page
+      window.addEventListener('beforeunload', saveFormData);
+      
+      // Save form data when user navigates to rules page
+      document.querySelector('a[href="community-rules.html"]').addEventListener('click', function() {
+        saveFormData();
+      });
+    });
+
+
+
+    // Avatar preview functionality
+    document.getElementById('avatar').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById('avatarPreview').src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Form validation and submission
+    document.getElementById('joinCommunityForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Reset error messages
+      document.querySelectorAll('.error-message').forEach(msg => msg.style.display = 'none');
+      
+      // Get form data
+      const username = document.getElementById('username').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const bio = document.getElementById('bio').value.trim();
+      const agreeRules = document.getElementById('agreeRules').checked;
+      
+      let isValid = true;
+      
+      // Validate username
+      if (!username) {
+        document.getElementById('username-error').style.display = 'block';
+        isValid = false;
+      }
+      
+      // Validate email
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email || !emailRegex.test(email)) {
+        document.getElementById('email-error').style.display = 'block';
+        isValid = false;
+      }
+      
+      // Validate password
+      if (!password || password.length < 6) {
+        document.getElementById('password-error').style.display = 'block';
+        isValid = false;
+      }
+      
+      // Validate bio
+      if (!bio) {
+        document.getElementById('bio-error').style.display = 'block';
+        isValid = false;
+      }
+      
+      // Validate agreement
+      if (!agreeRules) {
+        document.getElementById('agreeRules-error').style.display = 'block';
+        isValid = false;
+      }
+      
+      if (isValid) {
+        // Show loading animation
+        document.getElementById('loading').style.display = 'block';
+        document.getElementById('joinBtn').disabled = true;
+        
+        // Simulate form submission (replace with actual Firebase logic)
+        setTimeout(() => {
+          // Store user data in localStorage (for demo purposes)
+          const userData = {
+            username: username,
+            email: email,
+            password: password,
+            bio: bio,
+            socialLink: document.getElementById('socialLink').value.trim(),
+            avatar: document.getElementById('avatarPreview').src,
+            joinedAt: new Date().toISOString()
+          };
+          
+          // Save to localStorage
+          const users = JSON.parse(localStorage.getItem('communityUsers') || '[]');
+          users.push(userData);
+          localStorage.setItem('communityUsers', JSON.stringify(userData));
+          
+          // Clear any saved form data since registration is complete
+          localStorage.removeItem('joinCommunityFormData');
+          
+          // Hide loading, show success
+          document.getElementById('loading').style.display = 'none';
+          document.getElementById('success-message').style.display = 'block';
+          
+          // Redirect to login page after 2 seconds
+          setTimeout(() => {
+            window.location.href = 'login-community.html';
+          }, 2000);
+        }, 2000);
+      }
+    });
+
+    // Real-time validation
+    document.querySelectorAll('.form-control').forEach(input => {
+      input.addEventListener('blur', function() {
+        const fieldName = this.name;
+        const value = this.value.trim();
+        
+        if (fieldName === 'username' && !value) {
+          document.getElementById('username-error').style.display = 'block';
+        } else if (fieldName === 'email') {
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!value || !emailRegex.test(value)) {
+            document.getElementById('email-error').style.display = 'block';
+          }
+        } else if (fieldName === 'password' && (!value || value.length < 6)) {
+          document.getElementById('password-error').style.display = 'block';
+        } else if (fieldName === 'bio' && !value) {
+          document.getElementById('bio-error').style.display = 'block';
+        }
+      });
+      
+      input.addEventListener('input', function() {
+        const fieldName = this.name;
+        const errorId = fieldName + '-error';
+        const errorElement = document.getElementById(errorId);
+        if (errorElement) {
+          errorElement.style.display = 'none';
+        }
+      });
+    });
+  </script>
+</body>
+</html> 

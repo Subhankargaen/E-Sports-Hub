@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Your Account</title>
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts: Orbitron -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      background: #101014;
+      color: #fff;
+      font-family: 'Orbitron', Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .register-card {
+      background: #18181f;
+      border-radius: 1.5rem;
+      box-shadow: 0 4px 32px 0 #ff910055, 0 0 0 0 #0000;
+      padding: 2.5rem 2rem 2rem 2rem;
+      max-width: 420px;
+      width: 100%;
+      margin: 2rem auto;
+    }
+    .form-label {
+      color: #e0e0e0;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+    .form-control, .form-select {
+      background: #23233a;
+      color: #fff;
+      border: 1.5px solid #222;
+      border-radius: 0.7rem;
+      font-family: 'Orbitron', Arial, sans-serif;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: #ff9100;
+      box-shadow: 0 0 0 2px #ff9100aa;
+      background: #23233a;
+      color: #fff;
+    }
+    .btn-neon-orange {
+      background: linear-gradient(90deg, #ff9100 0%, #ff2d55 100%);
+      color: #fff;
+      font-family: 'Orbitron', Arial, sans-serif;
+      font-weight: 700;
+      box-shadow: 0 0 8px #ff9100, 0 0 16px #ff2d5544;
+      border: none;
+      border-radius: 0.7rem;
+      transition: box-shadow 0.18s, background 0.18s, color 0.18s;
+    }
+    .btn-neon-orange:hover, .btn-neon-orange:focus {
+      background: linear-gradient(90deg, #ff2d55 0%, #ff9100 100%);
+      color: #fff;
+      box-shadow: 0 0 16px #ff2d55, 0 0 32px #ff9100;
+    }
+    .register-title {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: #fff;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    .register-links {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 1rem;
+      font-size: 0.98rem;
+    }
+    .register-links a {
+      color: #ff9100;
+      text-decoration: none;
+      transition: color 0.18s;
+    }
+    .register-links a:hover {
+      color: #ff2d55;
+      text-decoration: underline;
+    }
+    .spinner-border {
+      width: 1.2rem;
+      height: 1.2rem;
+      border-width: 0.18em;
+    }
+    @media (max-width: 576px) {
+      .register-card {
+        padding: 1.5rem 0.7rem 1.5rem 0.7rem;
+      }
+      .register-title {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="register-card mx-auto">
+    <div class="register-title">Create Your Account</div>
+    <form id="registerForm" autocomplete="off">
+      <div class="mb-3">
+        <label for="registerUsername" class="form-label">Username</label>
+        <input type="text" class="form-control" id="registerUsername" required autocomplete="username">
+      </div>
+      <div class="mb-3">
+        <label for="registerEmail" class="form-label">Email</label>
+        <input type="email" class="form-control" id="registerEmail" required autocomplete="email">
+      </div>
+      <div class="mb-3">
+        <label for="registerPassword" class="form-label">Password</label>
+        <input type="password" class="form-control" id="registerPassword" required autocomplete="new-password">
+      </div>
+      <div class="mb-3">
+        <label for="registerConfirm" class="form-label">Confirm Password</label>
+        <input type="password" class="form-control" id="registerConfirm" required autocomplete="new-password">
+      </div>
+      <div class="mb-3">
+        <label for="registerRole" class="form-label">Role</label>
+        <select class="form-select" id="registerRole" required>
+          <option value="Player">Player</option>
+          <option value="Organizer">Organizer</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-neon-orange w-100 fw-bold d-flex align-items-center justify-content-center" id="registerBtn">
+        <span>Register</span>
+        <span class="spinner-border spinner-border-sm ms-2 d-none" id="registerSpinner" role="status" aria-hidden="true"></span>
+      </button>
+      <div class="register-links mt-3">
+        <a href="login.html" id="loginLink">Login</a>
+      </div>
+    </form>
+    <div id="registerError" class="text-danger mt-3 text-center" style="display:none;"></div>
+  </div>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, updateProfile } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-analytics.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD4vKkP5-ivUpku-e1yXiAkrLYF79-oPcM",
+      authDomain: "e-sports-hub-fa52e.firebaseapp.com",
+      projectId: "e-sports-hub-fa52e",
+      storageBucket: "e-sports-hub-fa52e.firebasestorage.app",
+      messagingSenderId: "240648264481",
+      appId: "1:240648264481:web:ba259f31626459520fbc60",
+      measurementId: "G-E09CXT6JRQ"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const analytics = getAnalytics(app);
+
+    // Navigation for Login
+    document.getElementById('loginLink').onclick = function(e) {
+      e.preventDefault();
+      window.location.href = 'login.html';
+    };
+
+    // Registration logic
+    const registerForm = document.getElementById('registerForm');
+    const registerBtn = document.getElementById('registerBtn');
+    const registerSpinner = document.getElementById('registerSpinner');
+    const registerError = document.getElementById('registerError');
+
+    registerForm.onsubmit = async function(e) {
+      e.preventDefault();
+      registerError.style.display = 'none';
+      const email = document.getElementById('registerEmail').value.trim();
+      const password = document.getElementById('registerPassword').value;
+      const confirm = document.getElementById('registerConfirm').value;
+      if (password !== confirm) {
+        registerError.textContent = "Passwords do not match.";
+        registerError.classList.remove('alert', 'alert-success');
+        registerError.classList.add('text-danger');
+        registerError.style.display = 'block';
+        return;
+      }
+      registerBtn.disabled = true;
+      registerSpinner.classList.remove('d-none');
+      try {
+        const username = document.getElementById('registerUsername').value.trim();
+        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+        // Set displayName to username
+        await updateProfile(userCredential.user, { displayName: username });
+        // Success: show alert and redirect
+        registerError.classList.remove('text-danger');
+        registerError.classList.add('alert', 'alert-success');
+        registerError.textContent = 'Registration successful! Redirecting to login...';
+        registerError.style.display = 'block';
+        setTimeout(() => {
+          window.location.href = 'login.html';
+        }, 1200);
+      } catch (error) {
+        registerError.classList.remove('alert', 'alert-success');
+        registerError.classList.add('text-danger');
+        let msg = 'An error occurred. Please try again.';
+        if (error.code === 'auth/email-already-in-use') {
+          msg = 'Email already in use. Please login or use another email.';
+        } else if (error.code === 'auth/invalid-email') {
+          msg = 'Invalid email address.';
+        } else if (error.code === 'auth/weak-password') {
+          msg = 'Password should be at least 6 characters.';
+        }
+        registerError.textContent = msg;
+        registerError.style.display = 'block';
+      }
+      registerBtn.disabled = false;
+      registerSpinner.classList.add('d-none');
+    };
+  </script>
+</body>
+</html> 

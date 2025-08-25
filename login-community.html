@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login to Community - EsportsHub</title>
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts: Orbitron & Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      background: #1a1a1a;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      /* Animated background gradient */
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 25%, #3d3d3d 50%, #2d2d2d 75%, #1a1a1a 100%);
+      background-size: 200% 200%;
+      animation: bgmove 12s ease-in-out infinite alternate;
+    }
+    @keyframes bgmove {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+    
+    /* Navbar Styling */
+    .navbar {
+      background: linear-gradient(135deg, #000000 0%, #1a1a1a 25%, #2d2d2d 50%, #1a1a1a 75%, #000000 100%);
+      box-shadow: 0 4px 20px rgba(255, 145, 0, 0.3), 0 0 40px rgba(255, 145, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+    .navbar.scrolled {
+      background: linear-gradient(135deg, rgba(0,0,0,0.95) 0%, rgba(26,26,26,0.95) 25%, rgba(45,45,45,0.95) 50%, rgba(26,26,26,0.95) 75%, rgba(0,0,0,0.95) 100%);
+      box-shadow: 0 4px 20px rgba(255, 145, 0, 0.4), 0 0 40px rgba(255, 145, 0, 0.2);
+    }
+    .navbar-brand {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      transition: transform 0.3s ease;
+    }
+    .navbar-brand:hover {
+      transform: scale(1.05);
+    }
+    .navbar-nav .nav-link {
+      position: relative;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      padding: 0.5rem 1rem;
+      margin: 0 0.2rem;
+      border-radius: 0.5rem;
+    }
+    .navbar-nav .nav-link:hover {
+      color: #ff9100 !important;
+      background: rgba(255, 145, 0, 0.1);
+      box-shadow: 0 0 12px rgba(255, 145, 0, 0.3);
+    }
+    
+    /* Login Card */
+    .login-card {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+      border: 2px solid rgba(255, 145, 0, 0.3);
+      border-radius: 1.5rem;
+      box-shadow: 0 0 32px rgba(255, 145, 0, 0.2);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .login-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 145, 0, 0.05), transparent);
+      animation: shimmer 3s infinite;
+    }
+    @keyframes shimmer {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+    
+    /* Form Controls */
+    .form-control {
+      background: rgba(26, 26, 26, 0.8);
+      border: 2px solid rgba(255, 145, 0, 0.3);
+      border-radius: 0.7rem;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s ease;
+      padding: 0.8rem 1rem;
+    }
+    .form-control:focus {
+      background: rgba(26, 26, 26, 0.9);
+      border-color: #ff9100;
+      box-shadow: 0 0 16px rgba(255, 145, 0, 0.3);
+      color: #fff;
+    }
+    .form-control::placeholder {
+      color: #888;
+    }
+    
+    /* Form Labels */
+    .form-label {
+      font-weight: 600;
+      color: #ff9100;
+      margin-bottom: 0.5rem;
+      font-family: 'Orbitron', sans-serif;
+    }
+    
+    /* Login Button */
+    .btn-login {
+      background: linear-gradient(90deg, #ff9100 0%, #ff2d55 100%);
+      border: none;
+      color: #fff;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      padding: 1rem 2rem;
+      border-radius: 0.7rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      width: 100%;
+    }
+    .btn-login:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(255, 145, 0, 0.4);
+      color: #fff;
+    }
+    .btn-login::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+    .btn-login:hover::before {
+      left: 100%;
+    }
+    
+    /* Error Messages */
+    .error-message {
+      color: #ff6b6b;
+      font-size: 0.9rem;
+      margin-top: 0.3rem;
+      display: none;
+      text-align: center;
+    }
+    
+    /* Success Message */
+    .success-message {
+      color: #4caf50;
+      font-size: 0.9rem;
+      margin-top: 0.3rem;
+      display: none;
+      text-align: center;
+    }
+    
+    /* Loading Animation */
+    .loading {
+      display: none;
+      text-align: center;
+      margin: 1rem 0;
+    }
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(255, 145, 0, 0.3);
+      border-top: 4px solid #ff9100;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .login-card {
+        padding: 1.5rem;
+        margin: 1rem;
+      }
+      .btn-login {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+      }
+    }
+    
+    /* Page Header */
+    .page-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .page-title {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 2.5rem;
+      background: linear-gradient(90deg, #ff9100 0%, #ff2d55 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+    .page-subtitle {
+      color: #ccc;
+      font-size: 1.1rem;
+    }
+    
+    /* Links */
+    .links-section {
+      text-align: center;
+      margin-top: 2rem;
+    }
+    .links-section a {
+      color: #ff9100;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+      margin: 0 1rem;
+    }
+    .links-section a:hover {
+      color: #ff2d55;
+    }
+    
+    /* Forgot Password */
+    .forgot-password {
+      text-align: right;
+      margin-bottom: 1rem;
+    }
+    .forgot-password a {
+      color: #ff9100;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s ease;
+    }
+    .forgot-password a:hover {
+      color: #ff2d55;
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- Main Content -->
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-6 col-md-8">
+        
+        <!-- Page Header -->
+        <div class="page-header">
+          <h1 class="page-title">Login to Community</h1>
+          <p class="page-subtitle">Welcome back! Enter your credentials to access the community</p>
+        </div>
+
+        <!-- Login Form -->
+        <div class="login-card">
+          <form id="loginForm" novalidate>
+            
+            <!-- Username Field -->
+            <div class="mb-3">
+              <label for="username" class="form-label">
+                <i class="bi bi-person-fill"></i> 👤 Username
+              </label>
+              <input type="text" class="form-control" id="username" name="username" placeholder="Enter your username" required>
+              <div class="error-message" id="username-error">Username is required</div>
+            </div>
+
+            <!-- Password Field -->
+            <div class="mb-3">
+              <label for="password" class="form-label">
+                <i class="bi bi-lock-fill"></i> 🔒 Password
+              </label>
+              <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password" required>
+              <div class="error-message" id="password-error">Password is required</div>
+            </div>
+
+            <!-- Forgot Password Link -->
+            <div class="forgot-password">
+              <a href="#" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal">Forgot password?</a>
+            </div>
+
+            <!-- Loading Animation -->
+            <div class="loading" id="loading">
+              <div class="spinner"></div>
+              <p class="mt-2">Logging you in...</p>
+            </div>
+
+            <!-- Success Message -->
+            <div class="success-message" id="success-message">
+              <i class="bi bi-check-circle-fill"></i> Login successful! Redirecting...
+            </div>
+
+            <!-- Error Message -->
+            <div class="error-message" id="login-error">
+              Invalid username or password
+            </div>
+
+            <!-- Submit Button -->
+            <div class="text-center">
+              <button type="submit" class="btn btn-login" id="loginBtn">
+                <i class="bi bi-box-arrow-in-right"></i> Login to Community
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- Links Section -->
+        <div class="links-section">
+          <p>Not a member yet? <a href="join-community.html">Join the Community</a></p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotPasswordModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-dark text-white">
+        <div class="modal-header border-0">
+          <h5 class="modal-title" id="forgotPasswordModalLabel">Reset Password</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Please contact support at <strong>support@esportshub.in</strong> to reset your password.</p>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+
+
+    // Form validation and submission
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Reset error messages
+      document.querySelectorAll('.error-message').forEach(msg => msg.style.display = 'none');
+      document.getElementById('login-error').style.display = 'none';
+      
+      // Get form data
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      
+      let isValid = true;
+      
+      // Validate username
+      if (!username) {
+        document.getElementById('username-error').style.display = 'block';
+        isValid = false;
+      }
+      
+      // Validate password
+      if (!password) {
+        document.getElementById('password-error').style.display = 'block';
+        isValid = false;
+      }
+      
+      if (isValid) {
+        // Show loading animation
+        document.getElementById('loading').style.display = 'block';
+        document.getElementById('loginBtn').disabled = true;
+        
+        // Get stored user data
+        const storedUserData = JSON.parse(localStorage.getItem('communityUsers') || '{}');
+        
+        // Simulate authentication (replace with actual Firebase logic)
+        setTimeout(() => {
+          // Check if username and password match
+          if (storedUserData.username === username && storedUserData.password === password) {
+            // Store login status
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('currentUser', JSON.stringify(storedUserData));
+            
+            // Hide loading, show success
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('success-message').style.display = 'block';
+            
+            // Redirect to forum page after 2 seconds
+            setTimeout(() => {
+              window.location.href = 'forum.html';
+            }, 2000);
+          } else {
+            // Hide loading, show error
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('login-error').style.display = 'block';
+            document.getElementById('loginBtn').disabled = false;
+          }
+        }, 1500);
+      }
+    });
+
+    // Real-time validation
+    document.querySelectorAll('.form-control').forEach(input => {
+      input.addEventListener('blur', function() {
+        const fieldName = this.name;
+        const value = this.value.trim();
+        
+        if (fieldName === 'username' && !value) {
+          document.getElementById('username-error').style.display = 'block';
+        } else if (fieldName === 'password' && !value) {
+          document.getElementById('password-error').style.display = 'block';
+        }
+      });
+      
+      input.addEventListener('input', function() {
+        const fieldName = this.name;
+        const errorId = fieldName + '-error';
+        const errorElement = document.getElementById(errorId);
+        if (errorElement) {
+          errorElement.style.display = 'none';
+        }
+        // Also hide general login error when user starts typing
+        document.getElementById('login-error').style.display = 'none';
+      });
+    });
+
+
+  </script>
+</body>
+</html> 

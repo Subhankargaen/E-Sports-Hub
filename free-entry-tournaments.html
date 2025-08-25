@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Entry Tournaments – Compete for Glory</title>
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts: Orbitron -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      background: #101014;
+      color: #fff;
+      font-family: 'Orbitron', Arial, sans-serif;
+      min-height: 100vh;
+      /* Animated background gradient */
+      background: linear-gradient(120deg, #101014 0%, #18181f 50%, #23233a 100%);
+      background-size: 200% 200%;
+      animation: bgmove 8s ease-in-out infinite alternate;
+    }
+    @keyframes bgmove {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+    .banner-section {
+      background: url('assets/free.jpg') center/cover no-repeat;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border-radius: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 32px 0 #ff910055;
+      overflow: hidden;
+      border: 3px solid #ff9100;
+      /* Neon animated border */
+      box-shadow: 0 0 32px 8px #ff9100cc, 0 0 64px 16px #ff2d55aa;
+    }
+    .banner-section::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 1.5rem;
+      pointer-events: none;
+      border: 3px solid #ff2d55;
+      box-shadow: 0 0 32px 8px #ff2d55cc, 0 0 64px 16px #ff9100aa;
+      opacity: 0.5;
+      animation: neonpulse 2.5s infinite alternate;
+    }
+    @keyframes neonpulse {
+      0% { opacity: 0.5; }
+      100% { opacity: 1; box-shadow: 0 0 64px 24px #ff2d55cc, 0 0 128px 32px #ff9100cc; }
+    }
+    .banner-overlay {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(10,10,20,0.7);
+      border-radius: 1.5rem;
+    }
+    .banner-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      width: 100%;
+    }
+    .banner-title {
+      font-size: 2.3rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: #fff;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 12px #ff9100cc;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .banner-subtitle {
+      font-size: 1.2rem;
+      color: #ff9100;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 0 8px #ff9100cc;
+    }
+    .section-heading {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-shadow: 0 0 12px #ff2d55, 0 0 24px #ff9100;
+      background: linear-gradient(90deg, #ff9100 0%, #ff2d55 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: headingglow 2s infinite alternate;
+    }
+    @keyframes headingglow {
+      0% { text-shadow: 0 0 12px #ff2d55, 0 0 24px #ff9100; }
+      100% { text-shadow: 0 0 32px #ff2d55, 0 0 48px #ff9100; }
+    }
+    .tournament-card {
+      background: #18181f;
+      border-radius: 1.2rem;
+      box-shadow: 0 2px 16px 0 #ff910033;
+      border: 2px solid #23233a;
+      transition: box-shadow 0.18s, border 0.18s;
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .tournament-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 1.2rem;
+      pointer-events: none;
+      box-shadow: 0 0 0 0 #ff9100, 0 0 0 0 #ff2d55;
+      transition: box-shadow 0.3s;
+    }
+    .tournament-card:hover {
+      box-shadow: 0 0 24px #ff9100, 0 0 32px #ff2d5544;
+      border: 2px solid #ff9100;
+    }
+    .tournament-card:hover::before {
+      box-shadow: 0 0 32px 8px #ff9100cc, 0 0 64px 16px #ff2d55cc;
+      animation: cardneon 1.2s infinite alternate;
+    }
+    @keyframes cardneon {
+      0% { box-shadow: 0 0 32px 8px #ff9100cc, 0 0 64px 16px #ff2d55cc; }
+      100% { box-shadow: 0 0 64px 16px #ff2d55cc, 0 0 128px 32px #ff9100cc; }
+    }
+    .tournament-status {
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      border-radius: 0.7rem;
+      padding: 0.2rem 0.7rem;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+    }
+    .status-open { background: #2196f3; color: #fff; }
+    .status-full { background: #ff2d55; color: #fff; }
+    .status-ongoing { background: #ff9100; color: #fff; }
+    .status-upcoming { background: #6c757d; color: #fff; }
+    .status-completed { background: #23233a; color: #bbb; }
+    .join-btn {
+      background: linear-gradient(90deg, #ff9100 0%, #ff2d55 100%);
+      color: #fff;
+      font-family: 'Orbitron', Arial, sans-serif;
+      font-weight: 700;
+      border: none;
+      border-radius: 0.7rem;
+      transition: box-shadow 0.18s, background 0.18s, color 0.18s;
+      box-shadow: 0 0 8px #ff9100, 0 0 16px #ff2d5544;
+    }
+    .join-btn:hover, .join-btn:focus {
+      background: linear-gradient(90deg, #ff2d55 0%, #ff9100 100%);
+      color: #fff;
+      box-shadow: 0 0 16px #ff2d55, 0 0 32px #ff9100;
+    }
+    .card-label {
+      font-size: 0.95rem;
+      color: #ff9100;
+      font-weight: 700;
+      margin-right: 0.5rem;
+    }
+    .modal-footer {
+      display: flex !important;
+      justify-content: flex-end;
+      gap: 1rem;
+      min-height: 56px;
+    }
+    @media (max-width: 768px) {
+      .banner-title { font-size: 1.3rem; }
+      .section-heading { font-size: 1.1rem; }
+    }
+    .navbar {
+      transition: background 0.3s, box-shadow 0.3s;
+      box-shadow: 0 4px 20px rgba(255, 145, 0, 0.3), 0 0 40px rgba(255, 145, 0, 0.1);
+      background: linear-gradient(135deg, #000000 0%, #1a1a1a 25%, #2d2d2d 50%, #1a1a1a 75%, #000000 100%);
+    }
+    .navbar.scrolled {
+      background: linear-gradient(135deg, rgba(0,0,0,0.95) 0%, rgba(26,26,26,0.95) 25%, rgba(45,45,45,0.95) 50%, rgba(26,26,26,0.95) 75%, rgba(0,0,0,0.95) 100%);
+      box-shadow: 0 4px 20px rgba(255, 145, 0, 0.4), 0 0 40px rgba(255, 145, 0, 0.2);
+    }
+    .navbar-brand {
+      transition: transform 0.18s;
+    }
+    .navbar-brand:active {
+      transform: scale(0.95);
+    }
+    .navbar-nav .nav-link {
+      position: relative;
+      overflow: hidden;
+      transition: color 0.18s;
+    }
+    .navbar-nav .nav-link.active, .navbar-nav .nav-link:hover {
+      color: #ff9100 !important;
+      text-shadow: 0 0 8px #ff9100, 0 0 16px #ff2d55;
+    }
+    .navbar-nav .nav-link .ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      animation: ripple-effect 0.6s linear;
+      background: rgba(255, 145, 0, 0.3);
+      pointer-events: none;
+      z-index: 1;
+    }
+    @keyframes ripple-effect {
+      to {
+        transform: scale(2.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header/Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-black sticky-top shadow" style="position: fixed; top: 0; width: 100%; z-index: 1030;">
+    <div class="container">
+      <a class="navbar-brand fw-bold fs-3 d-flex align-items-center gap-2" href="index.html">
+        <img src="assets/logo.png" alt="EsportsHub Logo" height="38" style="max-width:44px; object-fit:contain;">
+        <span>EsportsHub</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+          <li class="nav-item" id="profileAreaNav"></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div style="height: 70px;"></div>
+  <div class="container py-4">
+    <!-- Header Section -->
+    <div class="banner-section mb-4 position-relative">
+      <div class="banner-overlay"></div>
+      <div class="banner-content py-5">
+        <div class="banner-title">Free Entry Tournaments – Compete for Glory</div>
+        <div class="banner-subtitle">No entry fees. No prizes. Just competition.</div>
+      </div>
+    </div>
+
+    <!-- Filter Tabs (Optional) -->
+    <ul class="nav nav-pills justify-content-center mb-4" id="modeTabs">
+      <li class="nav-item"><button class="nav-link active" data-mode="solo"><i class="bi bi-person-fill"></i> Solo</button></li>
+      <li class="nav-item"><button class="nav-link" data-mode="duo"><i class="bi bi-people-fill"></i> Duo</button></li>
+      <li class="nav-item"><button class="nav-link" data-mode="squad"><i class="bi bi-people"></i> Squad</button></li>
+    </ul>
+
+    <!-- Tournament Sections -->
+    <div id="tournamentSections">
+      <!-- Solo Section -->
+      <div class="mode-section" id="soloSection">
+        <div class="section-heading"><i class="bi bi-person-fill"></i> Solo Tournaments</div>
+        <div class="row" id="soloTournaments"></div>
+      </div>
+      <!-- Duo Section -->
+      <div class="mode-section d-none" id="duoSection">
+        <div class="section-heading"><i class="bi bi-people-fill"></i> Duo Tournaments</div>
+        <div class="row" id="duoTournaments"></div>
+      </div>
+      <!-- Squad Section -->
+      <div class="mode-section d-none" id="squadSection">
+        <div class="section-heading"><i class="bi bi-people"></i> Squad Tournaments</div>
+        <div class="row" id="squadTournaments"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Join Modal -->
+  <div class="modal fade" id="joinModal" tabindex="-1" aria-labelledby="joinModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-dark text-white">
+        <form id="tournamentRegisterForm" autocomplete="off">
+          <div class="modal-header border-0">
+            <h5 class="modal-title" id="joinModalLabel">Register for Tournament</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div id="modalErrorMsg"></div>
+            <div id="modalTournamentInfo"></div>
+            <div id="registrationFields"></div>
+          </div>
+        </form>
+        <div class="modal-footer border-0" style="background: #222;">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" form="tournamentRegisterForm" class="btn btn-primary" id="confirmJoinBtn" style="z-index:9999;position:relative;">Register</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer-section py-4 bg-black text-secondary" style="font-family: 'Orbitron', Arial, sans-serif;">
+    <div class="container">
+      <div class="text-center small text-white-50">
+        @2025 EsportsHub – Powered by Gamers, Built for Glory.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-analytics.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD4vKkP5-ivUpku-e1yXiAkrLYF79-oPcM",
+      authDomain: "e-sports-hub-fa52e.firebaseapp.com",
+      projectId: "e-sports-hub-fa52e",
+      storageBucket: "e-sports-hub-fa52e.firebasestorage.app",
+      messagingSenderId: "240648264481",
+      appId: "1:240648264481:web:ba259f31626459520fbc60",
+      measurementId: "G-E09CXT6JRQ"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const analytics = getAnalytics(app);
+
+    const profileAreaNav = document.getElementById('profileAreaNav');
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        // Get displayName, email, avatar/initials
+        const name = user.displayName || (user.email ? user.email.split('@')[0] : 'User');
+        const email = user.email || '';
+        let avatar = '';
+        if (user.photoURL) {
+          avatar = `<img src="${user.photoURL}" class="profile-avatar" alt="avatar">`;
+        } else {
+          // Use initials from name
+          const initials = name.split(' ').map(w => w[0]).join('').substring(0,2).toUpperCase();
+          avatar = `<span class="profile-avatar" style="width:2.1rem;height:2.1rem;border-radius:50%;background:#2196f3;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;text-transform:uppercase;">${initials}</span>`;
+        }
+        profileAreaNav.innerHTML = `
+          <div class="d-flex align-items-center gap-2">
+            <a href="profile.html" class="d-flex align-items-center gap-2 text-decoration-none" style="cursor:pointer;">
+              ${avatar}
+              <span class="fw-bold text-white">${name}</span>
+            </a>
+            <button class="logout-btn btn btn-sm ms-2" id="logoutBtn" style="background:linear-gradient(90deg,#ff2d55 0%,#ff9100 100%);color:#fff;border:none;border-radius:1.2rem;font-family:'Orbitron',Arial,sans-serif;font-weight:700;padding:0.3rem 1.1rem;box-shadow:0 0 8px #ff2d55,0 0 16px #ff910044;">Logout</button>
+          </div>
+        `;
+        document.getElementById('logoutBtn').onclick = async function() {
+          await signOut(auth);
+          window.location.href = 'login.html';
+        };
+      } else {
+        // Not logged in, redirect
+        profileAreaNav.innerHTML = `<a href="login.html" class="btn btn-outline-neon-orange ms-2 px-4 py-1 fw-bold">Login</a>`;
+      }
+    });
+
+    // Navbar scroll effects
+    window.addEventListener('scroll', function() {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Navbar brand click effect
+    const navbarBrand = document.querySelector('.navbar-brand');
+    navbarBrand.addEventListener('click', function(e) {
+      e.preventDefault();
+      this.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        this.style.transform = 'scale(1.05)';
+        setTimeout(() => {
+          this.style.transform = 'scale(1)';
+        }, 150);
+      }, 150);
+    });
+
+    // Add ripple effect to navbar links
+    const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+    navLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        const ripple = document.createElement('span');
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const x = e.clientX - rect.left - size / 2;
+        const y = e.clientY - rect.top - size / 2;
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = x + 'px';
+        ripple.style.top = y + 'px';
+        ripple.classList.add('ripple');
+        this.appendChild(ripple);
+        setTimeout(() => {
+          ripple.remove();
+        }, 600);
+      });
+    });
+  </script>
+  <script>
+    // Demo tournament data
+    const tournaments = {
+      solo: [
+        { id: 1, title: 'FF Solo Clash #01', date: '2024-06-20 18:00', status: 'Open', slots: 56, maxSlots: 60, mode: 'Solo', host: 'Admin', gameStatus: 'Upcoming' },
+        { id: 2, title: 'FF Solo Clash #02', date: '2024-06-22 20:00', status: 'Full', slots: 60, maxSlots: 60, mode: 'Solo', host: 'Admin', gameStatus: 'Ongoing' },
+        { id: 3, title: 'FF Solo Clash #03', date: '2024-06-25 17:00', status: 'Open', slots: 12, maxSlots: 60, mode: 'Solo', host: 'Mod', gameStatus: 'Upcoming' },
+      ],
+      duo: [
+        { id: 4, title: 'FF Duo Bash #01', date: '2024-06-21 19:00', status: 'Open', slots: 18, maxSlots: 30, mode: 'Duo', host: 'Admin', gameStatus: 'Upcoming' },
+        { id: 5, title: 'FF Duo Bash #02', date: '2024-06-23 21:00', status: 'Full', slots: 30, maxSlots: 30, mode: 'Duo', host: 'Mod', gameStatus: 'Completed' },
+      ],
+      squad: [
+        { id: 6, title: 'FF Squad War #01', date: '2024-06-24 18:30', status: 'Open', slots: 7, maxSlots: 15, mode: 'Squad', host: 'Admin', gameStatus: 'Upcoming' },
+        { id: 7, title: 'FF Squad War #02', date: '2024-06-26 20:30', status: 'Open', slots: 2, maxSlots: 15, mode: 'Squad', host: 'Mod', gameStatus: 'Upcoming' },
+      ]
+    };
+
+    // Render tournament cards
+    function renderTournaments(mode) {
+      const container = document.getElementById(`${mode}Tournaments`);
+      container.innerHTML = '';
+      tournaments[mode].forEach(t => {
+        const isFull = t.status === 'Full';
+        const isOpen = t.status === 'Open';
+        let statusClass = 'status-open';
+        if (t.status === 'Full') statusClass = 'status-full';
+        if (t.gameStatus === 'Ongoing') statusClass = 'status-ongoing';
+        if (t.gameStatus === 'Upcoming') statusClass = 'status-upcoming';
+        if (t.gameStatus === 'Completed') statusClass = 'status-completed';
+        let slotsInfo = '';
+        if (mode === 'solo') slotsInfo = `<span class='card-label'>Slots:</span> ${t.slots}/${t.maxSlots}`;
+        if (mode === 'duo') slotsInfo = `<span class='card-label'>Teams:</span> ${t.slots}/${t.maxSlots}`;
+        if (mode === 'squad') slotsInfo = `<span class='card-label'>Squads:</span> ${t.slots}/${t.maxSlots}`;
+        container.innerHTML += `
+          <div class="col-md-6 col-lg-4">
+            <div class="tournament-card p-4 mb-3 h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="tournament-status ${statusClass}">${t.status}</div>
+                <div class="fw-bold fs-5 mb-1">${t.title}</div>
+                <div class="mb-1"><span class='card-label'>Date:</span> ${t.date}</div>
+                <div class="mb-1"><span class='card-label'>Mode:</span> ${t.mode}</div>
+                <div class="mb-1"><span class='card-label'>Entry Fee:</span> Free</div>
+                <div class="mb-1"><span class='card-label'>Prize:</span> None – Just for Fun</div>
+                <div class="mb-1"><span class='card-label'>Host:</span> ${t.host || 'N/A'}</div>
+                <div class="mb-1"><span class='card-label'>Status:</span> ${t.gameStatus}</div>
+                <div class="mb-1">${slotsInfo}</div>
+              </div>
+              <div class="mt-3">
+                <button class="btn join-btn w-100" data-id="${t.id}" data-mode="${mode}" ${isFull ? 'disabled' : ''}>Join Now</button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    // Initial render
+    renderTournaments('solo');
+    renderTournaments('duo');
+    renderTournaments('squad');
+
+    // Filter tabs logic
+    document.querySelectorAll('#modeTabs .nav-link').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('#modeTabs .nav-link').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        document.querySelectorAll('.mode-section').forEach(sec => sec.classList.add('d-none'));
+        if (this.dataset.mode === 'solo') document.getElementById('soloSection').classList.remove('d-none');
+        if (this.dataset.mode === 'duo') document.getElementById('duoSection').classList.remove('d-none');
+        if (this.dataset.mode === 'squad') document.getElementById('squadSection').classList.remove('d-none');
+      });
+    });
+
+    // Join modal logic
+    let selectedTournament = null;
+    document.addEventListener('click', function(e) {
+      if (e.target.classList.contains('join-btn')) {
+        const id = e.target.getAttribute('data-id');
+        const mode = e.target.getAttribute('data-mode');
+        selectedTournament = tournaments[mode].find(t => t.id == id);
+        // Restore modal body and footer before rendering form
+        const modalBody = document.querySelector('#joinModal .modal-body');
+        const modalFooter = document.querySelector('#joinModal .modal-footer');
+        modalFooter.style.display = '';
+        modalBody.innerHTML = `
+          <div id='modalErrorMsg'></div>
+          <div id='modalTournamentInfo'></div>
+          <div id='registrationFields'></div>
+        `;
+        document.getElementById('modalTournamentInfo').innerHTML = `
+          <div><strong>${selectedTournament.title}</strong></div>
+          <div><span class='card-label'>Mode:</span> ${selectedTournament.mode}</div>
+          <div><span class='card-label'>Date:</span> ${selectedTournament.date}</div>
+        `;
+        // Render registration fields based on mode
+        let fields = '';
+        if (mode === 'solo') {
+          fields = `
+            <div class='mb-3'>
+              <label class='form-label'>Player Name</label>
+              <input type='text' class='form-control' id='playerName' required>
+            </div>
+            <div class='mb-3'>
+              <label class='form-label'>Email</label>
+              <input type='email' class='form-control' id='email' required>
+            </div>
+          `;
+        } else if (mode === 'duo') {
+          fields = `
+            <div class='mb-3'>
+              <label class='form-label'>Team Name</label>
+              <input type='text' class='form-control' id='teamName' required>
+            </div>
+            <div class='mb-3'>
+              <label class='form-label'>Player 1 Name</label>
+              <input type='text' class='form-control' id='playerName' required>
+            </div>
+            <div class='mb-3'>
+              <label class='form-label'>Player 2 Name</label>
+              <input type='text' class='form-control' id='teammateName' required>
+            </div>
+            <div class='mb-3'>
+              <label class='form-label'>Email</label>
+              <input type='email' class='form-control' id='email' required>
+            </div>
+          `;
+        } else if (mode === 'squad') {
+          fields = `
+            <div class='mb-3'>
+              <label class='form-label'>Squad Name</label>
+              <input type='text' class='form-control' id='teamName' required>
+            </div>
+            <div class='mb-3'>
+              <label class='form-label'>Player 1 Name</label>
+              <input type='text' class='form-control' id='playerName' required>
+            </div>
+            <div class='mb-3'>
+              <label class='form-label'>Player 2 Name</label>
+              <input type='text' class='form-control' id='teammateName2' required>
+            </div>
+            <div class='mb-3'>
+              <label class='form-label'>Player 3 Name</label>
+              <input type='text' class='form-control' id='teammateName3' required>
+            </div>
+            <div class='mb-3'>
+              <label class='form-label'>Player 4 Name</label>
+              <input type='text' class='form-control' id='teammateName4' required>
+            </div>
+            <div class='mb-3'>
+              <label class='form-label'>Email</label>
+              <input type='email' class='form-control' id='email' required>
+            </div>
+          `;
+        }
+        document.getElementById('registrationFields').innerHTML = fields;
+        // Clear any previous error
+        document.getElementById('modalErrorMsg').innerHTML = '';
+        const joinModal = new bootstrap.Modal(document.getElementById('joinModal'));
+        joinModal.show();
+        // Debug: log if Register button is present
+        setTimeout(() => {
+          const btn = document.getElementById('confirmJoinBtn');
+          console.log('Register button present:', !!btn, btn);
+        }, 300);
+      }
+    });
+    document.getElementById('tournamentRegisterForm').onsubmit = function(e) {
+      e.preventDefault();
+      // Collect form data
+      let data = {};
+      let regKey = '';
+      let email = '';
+      if (selectedTournament.mode === 'Solo') {
+        data = {
+          mode: 'Solo',
+          playerName: document.getElementById('playerName').value,
+          email: document.getElementById('email').value
+        };
+        email = data.email;
+        regKey = `tournament_${selectedTournament.id}_solo`;
+      } else if (selectedTournament.mode === 'Duo') {
+        data = {
+          mode: 'Duo',
+          teamName: document.getElementById('teamName').value,
+          player1: document.getElementById('playerName').value,
+          player2: document.getElementById('teammateName').value,
+          email: document.getElementById('email').value
+        };
+        email = data.email;
+        regKey = `tournament_${selectedTournament.id}_duo`;
+      } else if (selectedTournament.mode === 'Squad') {
+        data = {
+          mode: 'Squad',
+          squadName: document.getElementById('teamName').value,
+          player1: document.getElementById('playerName').value,
+          player2: document.getElementById('teammateName2').value,
+          player3: document.getElementById('teammateName3').value,
+          player4: document.getElementById('teammateName4').value,
+          email: document.getElementById('email').value
+        };
+        email = data.email;
+        regKey = `tournament_${selectedTournament.id}_squad`;
+      }
+      // Check for duplicate registration in localStorage
+      let registrations = JSON.parse(localStorage.getItem(regKey) || '[]');
+      if (registrations.includes(email)) {
+        // Show error message above the form
+        document.getElementById('modalErrorMsg').innerHTML = `<div class='alert alert-danger text-center py-2'><i class='bi bi-x-circle-fill'></i> This email is already registered for this tournament.</div>`;
+        // Hide modal footer (buttons)
+        const modalFooter = document.querySelector('#joinModal .modal-footer');
+        modalFooter.style.display = 'none';
+        setTimeout(() => {
+          modalFooter.style.display = '';
+        }, 2000);
+        return;
+      }
+      // Save registration
+      registrations.push(email);
+      localStorage.setItem(regKey, JSON.stringify(registrations));
+      // Show registration successful message in modal
+      const modalBody = document.querySelector('#joinModal .modal-body');
+      const modalFooter = document.querySelector('#joinModal .modal-footer');
+      modalBody.innerHTML = `<div class='text-center py-4'><i class='bi bi-check-circle-fill' style='font-size:2.5rem;color:#28a745;'></i><div class='mt-3 fw-bold' style='font-size:1.3rem;'>Registration successful!</div></div>`;
+      modalFooter.style.display = 'none';
+      setTimeout(() => {
+        const joinModal = bootstrap.Modal.getInstance(document.getElementById('joinModal'));
+        joinModal.hide();
+        // Restore footer for next time
+        modalFooter.style.display = '';
+      }, 2000);
+    };
+  </script>
+</body>
+</html> 

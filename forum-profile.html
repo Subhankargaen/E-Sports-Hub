@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forum Profile - EsportsHub</title>
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts: Orbitron & Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      background: #0f0f0f;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      /* Animated background gradient */
+      background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 25%, #2d2d2d 50%, #1a1a1a 75%, #0f0f0f 100%);
+      background-size: 200% 200%;
+      animation: bgmove 12s ease-in-out infinite alternate;
+    }
+    @keyframes bgmove {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+    
+    /* Navbar Styling */
+    .navbar {
+      background: linear-gradient(135deg, #000000 0%, #1a1a1a 25%, #2d2d2d 50%, #1a1a1a 75%, #000000 100%);
+      box-shadow: 0 4px 20px rgba(255, 145, 0, 0.3), 0 0 40px rgba(255, 145, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+    .navbar.scrolled {
+      background: linear-gradient(135deg, rgba(0,0,0,0.95) 0%, rgba(26,26,26,0.95) 25%, rgba(45,45,45,0.95) 50%, rgba(26,26,26,0.95) 75%, rgba(0,0,0,0.95) 100%);
+      box-shadow: 0 4px 20px rgba(255, 145, 0, 0.4), 0 0 40px rgba(255, 145, 0, 0.2);
+    }
+    .navbar-brand {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      transition: transform 0.3s ease;
+    }
+    .navbar-brand:hover {
+      transform: scale(1.05);
+    }
+    .navbar-nav .nav-link {
+      position: relative;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      padding: 0.5rem 1rem;
+      margin: 0 0.2rem;
+      border-radius: 0.5rem;
+    }
+    .navbar-nav .nav-link:hover {
+      color: #ff9100 !important;
+      background: rgba(255, 145, 0, 0.1);
+      box-shadow: 0 0 12px rgba(255, 145, 0, 0.3);
+    }
+    .navbar-nav .nav-link.active {
+      color: #ff9100 !important;
+      background: linear-gradient(90deg, rgba(255, 145, 0, 0.2) 0%, rgba(255, 45, 85, 0.2) 100%);
+      box-shadow: 0 0 16px rgba(255, 145, 0, 0.4);
+    }
+    
+    /* Profile Header */
+    .profile-header {
+      background: linear-gradient(135deg, rgba(255, 145, 0, 0.1) 0%, rgba(255, 45, 85, 0.1) 100%);
+      border-radius: 1.5rem;
+      padding: 3rem 2rem;
+      margin-bottom: 3rem;
+      border: 2px solid rgba(255, 145, 0, 0.3);
+      box-shadow: 0 0 32px rgba(255, 145, 0, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .profile-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 145, 0, 0.1), transparent);
+      animation: shimmer 4s infinite;
+    }
+    @keyframes shimmer {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+    
+    /* Profile Card */
+    .profile-card {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+      border: 2px solid rgba(255, 145, 0, 0.3);
+      border-radius: 1.5rem;
+      padding: 2.5rem;
+      box-shadow: 0 0 32px rgba(255, 145, 0, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .profile-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(255, 145, 0, 0.05) 0%, rgba(255, 45, 85, 0.05) 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .profile-card:hover::before {
+      opacity: 1;
+    }
+    
+    /* Avatar */
+    .profile-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 4px solid #ff9100;
+      object-fit: cover;
+      margin: 0 auto 1.5rem;
+      display: block;
+      box-shadow: 0 0 20px rgba(255, 145, 0, 0.4);
+      transition: all 0.3s ease;
+    }
+    .profile-avatar:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(255, 145, 0, 0.6);
+    }
+    
+    /* Profile Info */
+    .profile-name {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 2rem;
+      color: #ff9100;
+      text-align: center;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 0 10px rgba(255, 145, 0, 0.5);
+    }
+    .profile-username {
+      font-size: 1.1rem;
+      color: #ccc;
+      text-align: center;
+      margin-bottom: 2rem;
+      font-weight: 500;
+    }
+    
+    /* Info Fields */
+    .info-field {
+      background: rgba(26, 26, 26, 0.8);
+      border: 2px solid rgba(255, 145, 0, 0.2);
+      border-radius: 0.8rem;
+      padding: 1rem 1.5rem;
+      margin-bottom: 1rem;
+      transition: all 0.3s ease;
+    }
+    .info-field:hover {
+      border-color: rgba(255, 145, 0, 0.4);
+      box-shadow: 0 0 15px rgba(255, 145, 0, 0.2);
+    }
+    .info-label {
+      font-weight: 700;
+      color: #ff9100;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+    .info-value {
+      color: #fff;
+      font-size: 1rem;
+      word-wrap: break-word;
+    }
+    .info-value.empty {
+      color: #888;
+      font-style: italic;
+    }
+    
+    /* Stats Section */
+    .stats-section {
+      background: linear-gradient(135deg, rgba(255, 145, 0, 0.05) 0%, rgba(255, 45, 85, 0.05) 100%);
+      border-radius: 1rem;
+      padding: 2rem;
+      margin-top: 2rem;
+      border: 2px solid rgba(255, 145, 0, 0.2);
+    }
+    .stat-item {
+      text-align: center;
+      padding: 1rem;
+    }
+    .stat-number {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 2rem;
+      color: #ff9100;
+      display: block;
+    }
+    .stat-label {
+      color: #ccc;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    /* Back Button */
+    .back-btn {
+      background: linear-gradient(90deg, #ff9100 0%, #ff2d55 100%);
+      border: none;
+      color: #fff;
+      font-weight: 700;
+      padding: 0.8rem 1.5rem;
+      border-radius: 0.7rem;
+      font-family: 'Orbitron', sans-serif;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .back-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(255, 145, 0, 0.4);
+      color: #fff;
+    }
+    .back-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+    .back-btn:hover::before {
+      left: 100%;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .profile-header {
+        padding: 2rem 1rem;
+        margin-bottom: 2rem;
+      }
+      .profile-card {
+        padding: 1.5rem;
+      }
+      .profile-name {
+        font-size: 1.5rem;
+      }
+      .profile-avatar {
+        width: 100px;
+        height: 100px;
+      }
+    }
+    
+    /* Animation for profile card */
+    .profile-card {
+      animation: fadeInUp 0.8s ease forwards;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <img src="assets/logo.png" alt="EsportsHub Logo" height="38" style="max-width:44px; object-fit:contain;">
+        <span>EsportsHub</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="home.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="forum.html">Forum</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="forum-profile.html">Profile</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div style="height: 80px;"></div>
+  <div class="container py-4">
+    
+    <!-- Profile Header -->
+    <div class="profile-header text-center">
+      <h1 class="fw-bold" style="font-family: 'Orbitron', sans-serif; font-size: 2.5rem; color: #ff9100;">
+        <i class="bi bi-person-circle"></i> Forum Profile
+      </h1>
+      <p class="text-white-50 mt-2">Your community profile information</p>
+    </div>
+
+    <!-- Profile Card -->
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="profile-card">
+          
+          <!-- Avatar and Basic Info -->
+          <div class="text-center mb-4">
+            <img id="profileAvatar" src="assets/logo.png" alt="Profile Avatar" class="profile-avatar">
+            <h2 id="profileName" class="profile-name">Loading...</h2>
+            <p id="profileUsername" class="profile-username">@username</p>
+          </div>
+          
+          <!-- Profile Information -->
+          <div class="row">
+            <div class="col-md-6">
+              <div class="info-field">
+                <div class="info-label">
+                  <i class="bi bi-envelope"></i> Email Address
+                </div>
+                <div id="profileEmail" class="info-value">Loading...</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="info-field">
+                <div class="info-label">
+                  <i class="bi bi-calendar"></i> Joined Date
+                </div>
+                <div id="profileJoinedDate" class="info-value">Loading...</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="info-field">
+            <div class="info-label">
+              <i class="bi bi-person-lines-fill"></i> Bio / Description
+            </div>
+            <div id="profileBio" class="info-value">Loading...</div>
+          </div>
+          
+          <div class="info-field">
+            <div class="info-label">
+              <i class="bi bi-link-45deg"></i> Social Media Link
+            </div>
+            <div id="profileSocialLink" class="info-value">Loading...</div>
+          </div>
+          
+          <!-- Stats Section -->
+          <div class="stats-section">
+            <h4 class="text-center mb-4" style="color: #ff9100; font-family: 'Orbitron', sans-serif;">
+              <i class="bi bi-graph-up"></i> Community Stats
+            </h4>
+            <div class="row">
+              <div class="col-md-4">
+                <div class="stat-item">
+                  <span class="stat-number">0</span>
+                  <span class="stat-label">Posts</span>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="stat-item">
+                  <span class="stat-number">0</span>
+                  <span class="stat-label">Threads</span>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="stat-item">
+                  <span class="stat-number">0</span>
+                  <span class="stat-label">Likes</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Back Button -->
+          <div class="text-center mt-4">
+            <a href="forum.html" class="back-btn">
+              <i class="bi bi-arrow-left"></i> Back to Forum
+            </a>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer py-4 mt-5" style="background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%); border-top: 2px solid rgba(255, 145, 0, 0.3);">
+    <div class="container">
+      <div class="text-center">
+        <p class="mb-0 text-white-50">
+          @2025 EsportsHub – Powered by Gamers, Built for Glory.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Navbar scroll effects
+    window.addEventListener('scroll', function() {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Load user profile data
+    function loadUserProfile() {
+      // Get current user data from localStorage
+      const currentUser = localStorage.getItem('currentUser');
+      const communityUsers = localStorage.getItem('communityUsers');
+      
+      if (currentUser) {
+        try {
+          const userData = JSON.parse(currentUser);
+          displayUserProfile(userData);
+        } catch (e) {
+          console.error('Error loading current user:', e);
+          showNoUserMessage();
+        }
+      } else if (communityUsers) {
+        try {
+          const userData = JSON.parse(communityUsers);
+          displayUserProfile(userData);
+        } catch (e) {
+          console.error('Error loading community user:', e);
+          showNoUserMessage();
+        }
+      } else {
+        showNoUserMessage();
+      }
+    }
+
+    // Display user profile information
+    function displayUserProfile(userData) {
+      // Avatar
+      const avatar = document.getElementById('profileAvatar');
+      if (userData.avatar && userData.avatar !== 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==') {
+        avatar.src = userData.avatar;
+      } else {
+        avatar.src = 'assets/logo.png';
+      }
+      
+      // Name and Username
+      document.getElementById('profileName').textContent = userData.username || 'Unknown User';
+      document.getElementById('profileUsername').textContent = `@${userData.username || 'username'}`;
+      
+      // Email
+      document.getElementById('profileEmail').textContent = userData.email || 'No email provided';
+      
+      // Joined Date
+      const joinedDate = userData.joinedAt ? new Date(userData.joinedAt) : new Date();
+      document.getElementById('profileJoinedDate').textContent = joinedDate.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+      
+      // Bio
+      const bioElement = document.getElementById('profileBio');
+      if (userData.bio && userData.bio.trim()) {
+        bioElement.textContent = userData.bio;
+        bioElement.classList.remove('empty');
+      } else {
+        bioElement.textContent = 'No bio provided';
+        bioElement.classList.add('empty');
+      }
+      
+      // Social Link
+      const socialElement = document.getElementById('profileSocialLink');
+      if (userData.socialLink && userData.socialLink.trim()) {
+        socialElement.textContent = userData.socialLink;
+        socialElement.classList.remove('empty');
+      } else {
+        socialElement.textContent = 'No social media link provided';
+        socialElement.classList.add('empty');
+      }
+    }
+
+    // Show message when no user data is found
+    function showNoUserMessage() {
+      document.getElementById('profileName').textContent = 'No Profile Found';
+      document.getElementById('profileUsername').textContent = '@guest';
+      document.getElementById('profileEmail').textContent = 'Please log in to view your profile';
+      document.getElementById('profileJoinedDate').textContent = 'N/A';
+      document.getElementById('profileBio').textContent = 'No profile data available';
+      document.getElementById('profileSocialLink').textContent = 'No social media link available';
+    }
+
+    // Load profile when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      loadUserProfile();
+    });
+  </script>
+</body>
+</html> 

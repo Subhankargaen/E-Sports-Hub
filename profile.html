@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Player Profile</title>
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts: Orbitron -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      background: #101014;
+      color: #fff;
+      font-family: 'Orbitron', Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .profile-card {
+      background: #18181f;
+      border-radius: 1.5rem;
+      box-shadow: 0 4px 32px 0 #ff910055, 0 0 0 0 #0000;
+      padding: 2.5rem 2rem 2rem 2rem;
+      max-width: 420px;
+      width: 100%;
+      margin: 2rem auto;
+      text-align: center;
+    }
+    .profile-avatar {
+      width: 4.5rem;
+      height: 4.5rem;
+      border-radius: 50%;
+      background: #2196f3;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+    .profile-title {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: #fff;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    .profile-details {
+      font-size: 1.1rem;
+      color: #e0e0e0;
+      margin-bottom: 1.2rem;
+      text-align: left;
+    }
+    .btn-neon-orange {
+      background: linear-gradient(90deg, #ff9100 0%, #ff2d55 100%);
+      color: #fff;
+      font-family: 'Orbitron', Arial, sans-serif;
+      font-weight: 700;
+      box-shadow: 0 0 8px #ff9100, 0 0 16px #ff2d5544;
+      border: none;
+      border-radius: 0.7rem;
+      transition: box-shadow 0.18s, background 0.18s, color 0.18s;
+    }
+    .btn-neon-orange:hover, .btn-neon-orange:focus {
+      background: linear-gradient(90deg, #ff2d55 0%, #ff9100 100%);
+      color: #fff;
+      box-shadow: 0 0 16px #ff2d55, 0 0 32px #ff9100;
+    }
+    @media (max-width: 576px) {
+      .profile-card {
+        padding: 1.5rem 0.7rem 1.5rem 0.7rem;
+      }
+      .profile-title {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" style="max-width: 420px; margin: 2rem auto;">
+    <button class="btn btn-secondary w-100 mb-3 fw-bold" id="goBackBtn" style="font-family: 'Orbitron', Arial, sans-serif;">&larr; Go Back to Home</button>
+    <div class="profile-card mx-auto">
+      <div class="profile-title">Player Profile</div>
+      <div id="profileAvatar" class="profile-avatar mb-3"></div>
+      <div class="profile-details">
+        <div><strong>Name:</strong> <span id="profileName">Loading...</span></div>
+        <div><strong>Email:</strong> <span id="profileEmail">Loading...</span></div>
+        <div><strong>Role:</strong> <span id="profileRole">Loading...</span></div>
+      </div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-neon-orange w-50 fw-bold" id="editBtn">Edit</button>
+        <button class="btn btn-neon-orange w-50 fw-bold" id="logoutBtn">Logout</button>
+      </div>
+      <div id="profileError" class="text-danger mt-3 text-center" style="display:none;"></div>
+    </div>
+  </div>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-analytics.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD4vKkP5-ivUpku-e1yXiAkrLYF79-oPcM",
+      authDomain: "e-sports-hub-fa52e.firebaseapp.com",
+      projectId: "e-sports-hub-fa52e",
+      storageBucket: "e-sports-hub-fa52e.firebasestorage.app",
+      messagingSenderId: "240648264481",
+      appId: "1:240648264481:web:ba259f31626459520fbc60",
+      measurementId: "G-E09CXT6JRQ"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const analytics = getAnalytics(app);
+
+    const profileName = document.getElementById('profileName');
+    const profileEmail = document.getElementById('profileEmail');
+    const profileRole = document.getElementById('profileRole');
+    const profileAvatar = document.getElementById('profileAvatar');
+    const profileError = document.getElementById('profileError');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const editBtn = document.getElementById('editBtn');
+    const goBackBtn = document.getElementById('goBackBtn');
+    let editing = false;
+    let currentUser = null;
+
+    // Try to get role from localStorage (since role is not stored in Firebase Auth)
+    function getRoleFromLocalStorage(email) {
+      try {
+        const users = JSON.parse(localStorage.getItem('registeredUsers') || '{}');
+        return users[email]?.role || 'Player';
+      } catch {
+        return 'Player';
+      }
+    }
+    function setRoleToLocalStorage(email, role) {
+      try {
+        const users = JSON.parse(localStorage.getItem('registeredUsers') || '{}');
+        if (!users[email]) users[email] = {};
+        users[email].role = role;
+        localStorage.setItem('registeredUsers', JSON.stringify(users));
+      } catch {}
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        currentUser = user;
+        const name = user.displayName || (user.email ? user.email.split('@')[0] : 'User');
+        const email = user.email || '';
+        // Avatar
+        if (user.photoURL) {
+          profileAvatar.innerHTML = `<img src="${user.photoURL}" class="profile-avatar" alt="avatar">`;
+        } else {
+          const initials = name.split(' ').map(w => w[0]).join('').substring(0,2).toUpperCase();
+          profileAvatar.textContent = initials;
+        }
+        profileName.textContent = name;
+        profileEmail.textContent = email;
+        profileRole.textContent = getRoleFromLocalStorage(email);
+      } else {
+        window.location.href = 'login.html';
+      }
+    });
+
+    editBtn.onclick = async function() {
+      if (!editing) {
+        // Switch to edit mode
+        editing = true;
+        editBtn.textContent = 'Save';
+        // Make name and role editable
+        const name = profileName.textContent;
+        const role = profileRole.textContent;
+        profileName.innerHTML = `<input type='text' id='editName' class='form-control form-control-sm' value='${name}' style='width: 70%; display:inline-block;'>`;
+        profileRole.innerHTML = `<select id='editRole' class='form-select form-select-sm' style='width: 70%; display:inline-block;'>
+          <option value='Player' ${role==='Player'?'selected':''}>Player</option>
+          <option value='Organizer' ${role==='Organizer'?'selected':''}>Organizer</option>
+        </select>`;
+      } else {
+        // Save changes
+        const newName = document.getElementById('editName').value.trim();
+        const newRole = document.getElementById('editRole').value;
+        if (!newName) {
+          profileError.textContent = 'Name cannot be empty.';
+          profileError.style.display = 'block';
+          return;
+        }
+        profileError.style.display = 'none';
+        try {
+          // Update Firebase Auth displayName
+          await updateProfile(currentUser, { displayName: newName });
+          // Update localStorage for role
+          setRoleToLocalStorage(currentUser.email, newRole);
+          // Update UI
+          profileName.textContent = newName;
+          profileRole.textContent = newRole;
+          // Update avatar
+          const initials = newName.split(' ').map(w => w[0]).join('').substring(0,2).toUpperCase();
+          profileAvatar.textContent = initials;
+          editing = false;
+          editBtn.textContent = 'Edit';
+        } catch (err) {
+          profileError.textContent = 'Failed to save changes.';
+          profileError.style.display = 'block';
+        }
+      }
+    };
+
+    logoutBtn.onclick = async function() {
+      await signOut(auth);
+      window.location.href = 'login.html';
+    };
+
+    goBackBtn.onclick = function() {
+      window.location.href = 'home.html';
+    };
+  </script>
+</body>
+</html> 
